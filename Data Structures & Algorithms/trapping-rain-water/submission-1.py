@@ -1,19 +1,17 @@
 class Solution:
-    def trap(self, nums: List[int]) -> int:
-        left=[0]*len(nums)
-        ans=0
-        right=[0]*len(nums)
-        left[0]=nums[0]
-        right[-1]=nums[-1]
-        for i in range(1,len(nums)):
-            left[i]=max(left[i-1],nums[i])
-        for i in range(len(nums)-2,-1,-1):
-            right[i]=max(right[i+1],nums[i])
-        for i in range(len(nums)):
-            a=left[i-1] if i>=1 else 0
-            b=right[i+1] if i+1<len(nums) else 0
-            if nums[i]<min(a,b):
-                ans+=(min(a,b)-nums[i])
-        return ans
+    def trap(self, height: List[int]) -> int:
 
-         
+
+        left,right=height[0],height[-1]
+        res=0
+        l,r=0,len(height)-1
+        while l<r:
+            if left<right:
+                res+=(left-height[l]) if (left-height[l]) > 0 else 0
+                l+=1
+                left=max(left,height[l])
+            else:
+                res+=(right-height[r]) if (right - height[r]) > 0 else 0
+                r-=1
+                right=max(right,height[r])
+        return res
