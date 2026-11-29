@@ -1,10 +1,12 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        d={}
-        for index,value in enumerate(nums):
-            diff=target-value
-            if diff in d:
-                return [d[diff],index]
-            d[value]=index
+
+        map={}
+
+        for i in range(len(nums)):
+            if target-nums[i] in map:
+                return [map[target-nums[i]],i]
+            
+            map[nums[i]]=i
         return -1
         
