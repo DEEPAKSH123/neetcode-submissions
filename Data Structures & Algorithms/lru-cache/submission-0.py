@@ -1,49 +1,56 @@
-class Node():
+class Node:
     def __init__(self,key,val):
+        self.next=None
+        self.prev=None
         self.key=key
         self.val=val
-        self.next=self.prev=None
+
 class LRUCache:
+
     def __init__(self, capacity: int):
-        self.cap=capacity
-        self.left=Node(0,0)
-        self.right=Node(0,0)
-        self.left.next=self.right
-        self.right.prev=self.left
         self.map={}
+        self.cap=capacity
+        self.prev=Node(0,0)
+        self.next=Node(0,0)
+        self.prev.next=self.next
+        self.next.prev=self.prev
         
-    def remove(self,node):
-        back=node.prev
-        front=node.next
-        back.next=front
-        front.prev=back
     
-    def insertright(self,node):
-        front=self.right
-        back=self.right.prev
-        node.next=front
-        node.prev=back
-        back.next=node
-        front.prev=node
+    def insert(self,node):
+        l=self.next.prev
+        r=self.next
+        l.next=node
+        r.prev=node
+        node.next=r
+        node.prev=l
+
+
+
+    def remove(self,node):
+        l=node.prev
+        r=node.next
+        l.next=r
+        r.prev=l
+        node.next=node.prev=None
+
+
+
 
     def get(self, key: int) -> int:
-        if key in self.map:
-            self.remove(self.map[key])
-            self.insertright(self.map[key])
-            return self.map[key].val
-        return -1
-        
+        if key not in self.map:
+            return -1
+        self.remove(self.map[key])
+        self.insert(self.map[key])
+        return self.map[key].val
+
     def put(self, key: int, value: int) -> None:
         if key in self.map:
+            #remove that node
             self.remove(self.map[key])
-            self.insertright(self.map[key])
-            self.map[key].val=value
-        else:
-            self.map[key]=Node(key,value)
-            self.insertright(self.map[key])
-            if len(self.map)>self.cap:
-                lfu=self.left.next
-                self.remove(lfu)
-                del self.map[lfu.key]
-        
+        self.map[key]=Node(key,value)
+        self.insert(self.map[key])
+        if self.cap<len(self.map):
+            lru=self.prev.next
+            self.remove(lru)
+            del self.map[lru.key]
         
