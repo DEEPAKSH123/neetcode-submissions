@@ -9,15 +9,15 @@ class Node:
 
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
-        oldtonew={None:None}
+        oldToNew={None:None}
         cur=head
         while cur:
-            oldtonew[cur]=Node(cur.val)
+            oldToNew[cur]=Node(cur.val)
             cur=cur.next
         cur=head
         while cur:
-            oldtonew[cur].next=oldtonew[cur.next]
-            oldtonew[cur].random=oldtonew[cur.random]
+            oldToNew[cur].next=oldToNew[cur.next]
+            oldToNew[cur].random=oldToNew[cur.random]
             cur=cur.next
-        return oldtonew[head]
+        return oldToNew[head]
         
