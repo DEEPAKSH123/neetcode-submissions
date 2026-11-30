@@ -1,14 +1,24 @@
 class Solution:
     def generateParenthesis(self, n: int) -> List[str]:
+        ans=[]
         res=[]
-        
-        def dfs(open,close,cur):
-            if open==n and close==n:
-                res.append(cur[::])
-                return 
+        def dfs(open,close):
+
+            
+            if n==open==close:
+                ans.append("".join(res))
+                return
             if open<n:
-                dfs(open+1,close,cur+"(")
-            if close<n and open>close:
-                dfs(open,close+1,cur+")")
-        dfs(0,0,"")
-        return res
+                res.append("(")
+                dfs(open+1,close)
+                res.pop()
+            if open>close:
+                res.append(")")
+                dfs(open,close+1)
+                res.pop()
+        
+        dfs(0,0)
+        return ans
+
+            
+        
