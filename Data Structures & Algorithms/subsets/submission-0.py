@@ -1,11 +1,16 @@
 class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
-        output=[]
-        def dfs(i,res):
+        ans=[]
+        res=[]
+        def dfs(i):
             if i==len(nums):
-                output.append(res)
+                ans.append(res.copy())
                 return
-            dfs(i+1,res)
-            dfs(i+1,res+[nums[i]])
-        dfs(0,[])
-        return output
+            dfs(i+1)
+            res.append(nums[i])
+            dfs(i+1)
+            res.pop()
+        dfs(0)
+        return ans
+        
+        
