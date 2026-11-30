@@ -1,14 +1,17 @@
 class Solution:
     def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
+        ans=[]
+        res=[]
         nums.sort()
-        output=[]
-        def dfs(i,res):
+        def dfs(i,curSum):
             if i==len(nums):
-                output.append(res)
+                ans.append(res.copy())
                 return
-            dfs(i+1,res+[nums[i]])
-            while i+1<len(nums) and nums[i]==nums[i+1]:
+            res.append(nums[i])
+            dfs(i+1,curSum+nums[i])
+            res.pop()
+            while i+1<len(nums) and nums[i]==nums[i+1] :
                 i+=1
-            dfs(i+1,res)
-        dfs(0,[])
-        return output
+            dfs(i+1,curSum)
+        dfs(0,0)
+        return ans
