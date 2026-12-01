@@ -1,13 +1,12 @@
 class Solution:
     def minCostClimbingStairs(self, cost: List[int]) -> int:
-        def dfs(i):
-            if i==len(cost):
-                return 0
-            if i>len(cost):
-                return 10000
-            a1=cost[i]+dfs(i+1)
-            a2=cost[i]+dfs(i+2)
+        first,sec=0,0
 
-            return min(a1,a2)
-        return min(dfs(0),dfs(1))
+        for i in range(len(cost)-1,-1,-1):
+            one=first+cost[i]
+            two=sec+cost[i]
+            temp=min(one,two)
+            sec=first
+            first=temp
+        return min(first,sec)
         
