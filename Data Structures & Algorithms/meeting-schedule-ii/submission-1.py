@@ -8,22 +8,23 @@ class Interval(object):
 
 class Solution:
     def minMeetingRooms(self, intervals: List[Interval]) -> int:
-        start=sorted(i.start for i in intervals)
-        end=sorted(i.end for i in intervals)
-        i=0
-        s,e=0,0
-        count=0
-        ans=0
-        while s<len(intervals):
-            if end[e]>start[s]:
-                count+=1
-                s+=1
-                ans=max(ans,count)
-            else:
-                count-=1
-                e+=1
-            
-        return ans
-
-
         
+        input=[]
+        begin={}
+        end={}
+        for i in intervals:
+            begin[i.start]=begin.get(i.start,0)+1
+            end[i.end]=end.get(i.end,0)+1
+            input.append(i.start)
+            input.append(i.end)
+        
+        
+        count=0
+        res=0
+        for ele in sorted(set(input)):
+            if ele in end:
+                count= count - end[ele]
+            if ele in begin:
+                count= count + begin[ele]
+                res=max(res,count)
+        return res
