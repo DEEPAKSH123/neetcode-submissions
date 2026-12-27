@@ -1,15 +1,15 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        d={']':'[','}':'{',')':'('}
+
+        map={"[":"]","{":"}","(":")"}
         stack=[]
-        i=0
-        while i<len(s):
-            if s[i] in d:
-                if stack and stack[-1]==d[s[i]]:
+        for i in s:
+            if i in map:
+                stack.append(i)
+            else:
+                if stack and map[stack[-1]]==i:
                     stack.pop()
                 else:
                     return False
-            else:
-                stack.append(s[i])
-            i+=1
         return True if not stack else False
+        
