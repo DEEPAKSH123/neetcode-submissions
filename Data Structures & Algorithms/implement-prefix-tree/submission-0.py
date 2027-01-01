@@ -1,7 +1,7 @@
-class TrieNode():
+class TrieNode:
     def __init__(self):
+        self.endOfWord=False
         self.map={}
-        self.islast=False
 
 class PrefixTree:
 
@@ -11,30 +11,29 @@ class PrefixTree:
 
     def insert(self, word: str) -> None:
         cur=self.root
-        for w in word:
-            if w in cur.map:
-                cur=cur.map[w]
-            else:
-                cur.map[w]=TrieNode()
-                cur=cur.map[w]
-        cur.islast=True
+        for c in word:
+            if c not in cur.map:
+                node=TrieNode()
+                cur.map[c]=node
+            cur=cur.map[c]
+        cur.endOfWord=True
 
 
     def search(self, word: str) -> bool:
         cur=self.root
-        for w in word:
-            if w not in cur.map:
+        for c in word:
+            if c not in cur.map:
                 return False
-            cur=cur.map[w]
-        return cur.islast
+            cur=cur.map[c]
+        return cur.endOfWord
         
 
     def startsWith(self, prefix: str) -> bool:
         cur=self.root
-        for w in prefix:
-            if w not in cur.map:
+        for c in prefix:
+            if c not in cur.map:
                 return False
-            cur=cur.map[w]
+            cur=cur.map[c]
         return True
         
         
