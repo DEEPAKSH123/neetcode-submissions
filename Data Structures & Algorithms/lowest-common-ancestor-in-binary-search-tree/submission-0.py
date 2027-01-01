@@ -7,16 +7,13 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:
-        if not root:
-            return None
+        cur=root
+        while cur:
+            if (cur.val>=p.val and cur.val<=q.val) or cur.val>=q.val and cur.val<=p.val:
+                return cur
+            elif p.val>cur.val and q.val>cur.val:
+                cur=cur.right
+            else:
+                cur=cur.left
+        return None
         
-        # If both p and q are less than root, LCA must be in the left subtree
-        if p.val < root.val and q.val < root.val:
-            return self.lowestCommonAncestor(root.left, p, q)
-        
-        # If both p and q are greater than root, LCA must be in the right subtree
-        if p.val > root.val and q.val > root.val:
-            return self.lowestCommonAncestor(root.right, p, q)
-        
-        # If one of p or q is on one side and the other is on the other side, or if one of p or q is the root, then root is the LCA
-        return root
