@@ -7,19 +7,18 @@
 
 class Solution:
     def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
-        n=0
         stack=[]
         cur=root
+
         while cur or stack:
-            
             if cur:
                 stack.append(cur)
-            
                 cur=cur.left
             else:
                 node=stack.pop()
-                n+=1
-                if n==k and node:
+                k-=1
+                if k==0:
                     return node.val
-                cur=node.right
-        
+                if node.right:
+                    cur=node.right
+        return -1
