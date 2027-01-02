@@ -1,21 +1,27 @@
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
-        c=0
+        row,col=len(grid),len(grid[0])
+
+
+
         visit=set()
-        def dfs(i,j):
-            if i<0 or j<0 or i==len(grid) or j==len(grid[0]) or (i,j) in visit or grid[i][j]!="1" :
+        def dfs(r,c):
+
+            if (r,c) in visit  or r<0 or c<0 or r==row or c==col or grid[r][c]!="1":
                 return
-            visit.add((i,j))
-            dfs(i+1,j)
-            dfs(i,j+1)
-            dfs(i-1,j)
-            dfs(i,j-1)
+            visit.add((r,c))
+            dfs(r+1,c)
+            dfs(r-1,c)
+            dfs(r,c+1)
+            dfs(r,c-1)
 
+        island=0
+        for  r in range(row):
+            for c in range(col):
 
-
-        for i in range(len(grid)):
-            for j in range(len(grid[0])):
-                if grid[i][j]=="1" and (i,j) not in visit:
-                    c+=1
-                    dfs(i,j)
-        return c        
+                if grid[r][c]=="1" and (r,c) not in visit:
+                    dfs(r,c)
+                    island+=1
+        
+        return island
+        
